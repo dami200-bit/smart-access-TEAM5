@@ -1,0 +1,28 @@
+# Smart Access - Equipe 05 - Fog (jalon 2)
+# mosquitto : broker local avec authentification + ACL, relie par un pont au broker public utilise par Wokwi
+# fog       : service Python (bouchon de decision ; reconnaissance faciale au jalon 3)
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: sa-mosquitto
+    ports:
+      - "1883:1883"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+    restart: unless-stopped
+
+  fog:
+    build: .
+    container_name: sa-fog
+    depends_on:
+      - mosquitto
+    env_file: .env          # contient MQTT_PASS (fichier non versionne)
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_USER: fog05
+      FOG_MODE: alterne
+    restart: unless-stopped

@@ -1,0 +1,3 @@
+# Le service Fog peut lire et ecrire uniquement sous le prefixe de l'equipe
+user fog05
+topic readwrite m2i2a/equipe05/#
