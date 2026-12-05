@@ -158,9 +158,15 @@ void publier(const char* topic, JsonDocument& doc, bool retained = false) {
 
 // ---------- Tache 3 : communication (priorite 1) ----------
 void connecterMqtt() {
-  if (WiFi.status() != WL_CONNECTED) { WiFi.begin(WIFI_SSID, WIFI_PASS); return; }
+  if (WiFi.status() != WL_CONNECTED) {
+    Serial.println("[WIFI] En attente de connexion...");
+    return;
+  }
+
   String cid = String(NODE_ID) + "-" + String((uint32_t)esp_random(), HEX);
-  if (mqtt.connect(cid.c_str(), nullptr, nullptr, T_STATUT, 1, true, "{\"id\":\"edge05\",\"etat\":\"hors_ligne\"}")) {
+
+  if (mqtt.connect(cid.c_str(), nullptr, nullptr, T_STATUT, 1, true,
+                   "{\"id\":\"edge05\",\"etat\":\"hors_ligne\"}")) {
     mqtt.publish(T_STATUT, "{\"id\":\"edge05\",\"etat\":\"en_ligne\"}", true);
     mqtt.subscribe(T_DECISION, 1);
     Serial.println("[MQTT] connecte");
