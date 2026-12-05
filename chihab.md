@@ -14,4 +14,4 @@
 ## Nature de ce fichier
 Ce fichier indique la répartition des tâches du jalon 2 telle qu'elle a été validée par l'équipe. Il décrit le rôle attribué à ce membre ; il ne détaille pas le travail réalisé, qui est visible dans l'historique des commits et le dossier du jalon.
 
-Date : 5 décembre 2026
+
