@@ -1,0 +1,7 @@
+# secrets et donnees locales : ne jamais versionner
+fog/.env
+fog/mosquitto/config/passwd
+fog/mosquitto/data/
+__pycache__/
+*.pyc
+ia/sk_data/

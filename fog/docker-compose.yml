@@ -1,6 +1,8 @@
-# Smart Access - Equipe 05 - Fog (jalon 2)
-# mosquitto : broker local avec authentification + ACL, relie par un pont au broker public utilise par Wokwi
-# fog       : service Python (bouchon de decision ; reconnaissance faciale au jalon 3)
+# Smart Access - Equipe 05 - Jalon 3
+# mosquitto : broker local (authentification + ACL), pont vers le broker public utilise par Wokwi
+# fog       : service Fog (decision + journalisation SQLite + transmission REST au Cloud)
+# cloud-api : API REST du Cloud (FastAPI) : evenements, versions de modeles
+# dashboard : tableau de bord Streamlit
 services:
   mosquitto:
     image: eclipse-mosquitto:2
@@ -20,9 +22,50 @@ services:
     container_name: sa-fog
     depends_on:
       - mosquitto
-    env_file: .env          # contient MQTT_PASS (fichier non versionne)
+      - cloud-api
     environment:
       MQTT_HOST: mosquitto
       MQTT_USER: fog05
-      FOG_MODE: alterne
+      MQTT_PASS: ${MQTT_PASS}
+      FOG_DB: /data/fog.db
+      FOG_SEUIL: ${FOG_SEUIL:-}
+      MODELES_DIR: /data/models
+      CLOUD_URL: http://cloud-api:8000
+      CLOUD_API_KEY: ${CLOUD_API_KEY}
+    volumes:
+      - fogdata:/data
     restart: unless-stopped
+
+  cloud-api:
+    build: ../cloud
+    container_name: sa-cloud
+    environment:
+      CLOUD_API_KEY: ${CLOUD_API_KEY}
+      CLOUD_DB: /data/cloud.db
+      MODELS_DIR: /models
+    ports:
+      - "8000:8000"
+    volumes:
+      - clouddata:/data
+      - ../cloud/models:/models
+    restart: unless-stopped
+
+  dashboard:
+    build: ../dashboard
+    container_name: sa-dashboard
+    depends_on:
+      - fog
+      - cloud-api
+    environment:
+      FOG_DB: /data/fog.db
+      CLOUD_URL: http://cloud-api:8000
+      CLOUD_API_KEY: ${CLOUD_API_KEY}
+    ports:
+      - "8501:8501"
+    volumes:
+      - fogdata:/data
+    restart: unless-stopped
+
+volumes:
+  fogdata:
+  clouddata:
