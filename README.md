@@ -1,126 +1,39 @@
-# \# Smart Access – Équipe 5 (M2 I2A) – Jalon 2
+# Smart Access – TEAM 5 (Id_projet 16) – M2 I2A
 
-# 
+Système de contrôle d'accès par reconnaissance faciale, architecture **Edge – Fog – Cloud**, simulé : ESP32 sous Wokwi, services Docker, entraînement des modèles sur Kaggle.
 
-# Système intelligent de contrôle d'accès par reconnaissance faciale, basé sur une architecture \*\*Edge – Fog – Cloud\*\*.
+## Architecture
+| Couche | Réalisation |
+| --- | --- |
+| **Edge** | ESP32 (Wokwi) : 3 capteurs (PIR, HC-SR04, LDR), 4 tâches FreeRTOS, classifieur TinyML des conditions de capture (`edge/model_edge.h`), MQTT, porte (servo + LED) |
+| **Fog** | Docker : Mosquitto (authentification + ACL, pont vers le broker public), service de décision (réseau ONNX d'embeddings + classifieur), SQLite |
+| **Cloud** | Docker : API REST FastAPI (clé API) qui distribue les versions de modèles ; entraînement sur Kaggle (`ia/`) ; tableau de bord Streamlit |
 
-# 
+Flux : PIR → l'Edge vérifie distance et lumière avec son modèle → événement MQTT → le Fog décide avec le modèle de visage téléchargé depuis le Cloud (vérifié par sha256) → décision MQTT → l'Edge ouvre ou refuse la porte (mode sûr sans décision sous 3 s) → événements journalisés (SQLite) et transmis au Cloud (REST, avec tampon).
 
-# \- \*\*Edge :\*\* ESP32 et capteurs, simulés avec Wokwi.
+## Résultats (jalon 3)
+| Modèle de visage | Reconnaissance | FRR | FAR |
+| --- | --- | --- | --- |
+| v1 – pixels, ACP + MLP | 51,8 % | 47,8 % | 4,9 % |
+| **v2 – embeddings ArcFace + régression logistique** | **100,0 %** | **0,0 %** | **1,7 %** (0,47 % avec le seuil 0,2747) |
 
-# \- \*\*Fog :\*\* traitement des événements avec Docker et MQTT.
+Détails, compression et **limites** : [`docs/J3-resultats.md`](docs/J3-resultats.md).
 
-# \- \*\*Cloud :\*\* partie prévue pour le jalon 3.
+## Lancer le projet
+1. `fog/.env` (non versionné) : copier `fog/.env.example` et choisir `MQTT_PASS` et `CLOUD_API_KEY`.
+2. Mot de passe Mosquitto (même valeur que `MQTT_PASS`) :
+   `docker run --rm -v "%cd%\mosquitto\config:/mosquitto/config" eclipse-mosquitto:2 mosquitto_passwd -c -b /mosquitto/config/passwd fog05 <MOT_DE_PASSE>` (depuis `fog/`)
+3. Modèles : déposer dans `cloud/models/` les fichiers générés par `ia/02_Visage_v2_embeddings_Kaggle.ipynb` (`visage_v2_embed.onnx`, `visage_v2_cls.npz`, `fog_test_set.npz`) avec le `manifest.json` fourni.
+4. `cd fog` puis `docker compose up -d --build`
+5. Wokwi : projet `edge/` (fichiers `sketch.ino`, `diagram.json`, `libraries.txt` et **`model_edge.h`**), lancer ▶, puis « Simulate motion » sur le PIR.
+6. Tableau de bord : http://localhost:8501 – API : http://localhost:8000/docs
 
-# 
+## Contenu du dépôt
+- `edge/` firmware, circuit Wokwi, modèle TinyML
+- `fog/` conteneurs Fog, Mosquitto
+- `cloud/` API REST et dossier des modèles
+- `dashboard/` tableau de bord Streamlit
+- `ia/` notebooks Kaggle et résultats (`ia/resultats/*.json`)
+- `docs/` documents par tâche et résultats
 
-# \## 1. Structure du projet
-
-# 
-
-# \- `edge/` : firmware ESP32 (`sketch.ino`), circuit Wokwi (`diagram.json`) et bibliothèques (`libraries.txt`).
-
-# \- `fog/` : configuration Docker (`docker-compose.yml`, `Dockerfile`), programme de traitement (`fog\_sim.py`) et configuration du broker Mosquitto (`mosquitto/config/`).
-
-# \- `cloud/` et `ia/` : composants prévus pour le jalon 3.
-
-# 
-
-# \## 2. Lancer le service Fog
-
-# 
-
-# Ouvrir un terminal Windows et accéder au dossier Fog :
-
-# 
-
-# ```cmd
-
-# cd C:\\smart-access\\fog
-
-# ```
-
-# 
-
-# \### Étape 1 : Créer le mot de passe MQTT
-
-# 
-
-# Exécuter la commande suivante en remplaçant `MOT\_DE\_PASSE` par un mot de passe personnel :
-
-# 
-
-# ```cmd
-
-# docker run --rm -v "%cd%\\mosquitto\\config:/mosquitto/config" eclipse-mosquitto:2 mosquitto\_passwd -c -b /mosquitto/config/passwd fog05 MOT\_DE\_PASSE
-
-# ```
-
-# 
-
-# \### Étape 2 : Configurer les variables d'environnement
-
-# 
-
-# Copier le fichier `.env.example` vers `.env`, puis renseigner le même mot de passe MQTT dans le fichier `.env`.
-
-# 
-
-# \### Étape 3 : Démarrer les services
-
-# 
-
-# ```cmd
-
-# docker compose up -d --build
-
-# ```
-
-# 
-
-# \### Étape 4 : Consulter les journaux du Fog
-
-# 
-
-# ```cmd
-
-# docker compose logs -f fog
-
-# ```
-
-# 
-
-# \## 3. Lancer la simulation Edge
-
-# 
-
-# Projet Wokwi :  
-
-# https://wokwi.com/projects/482487556645116929
-
-# 
-
-# 1\. Ouvrir le projet Wokwi.
-
-# 2\. Lancer la simulation.
-
-# 3\. Cliquer sur le capteur PIR.
-
-# 4\. Sélectionner « Simulate motion » pour simuler une détection de mouvement.
-
-# 
-
-# \## 4. Sécurité
-
-# 
-
-# Les fichiers contenant des informations sensibles ne doivent jamais être publiés sur GitHub.
-
-# 
-
-# Les fichiers `.env`, `mosquitto/config/passwd` et le dossier `mosquitto/data/` sont exclus du suivi Git grâce au fichier `.gitignore`.
-
-# 
-
-# Le fichier `.env.example` est fourni comme modèle de configuration, sans mot de passe personnel.
-
+Licences : le réseau pré-entraîné InsightFace (`w600k_mbf`) est réservé à la recherche non commerciale ; jeu de données LFW.

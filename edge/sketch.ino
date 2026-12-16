@@ -1,10 +1,11 @@
 /*
-  Smart Access - Equipe 05 - Jalon 2
+  Smart Access - Equipe 05 - Jalon 3
   Noeud Edge : ESP32 (Wokwi) - 3 capteurs, 4 taches FreeRTOS, MQTT, porte (servo + LED)
 
   Capteurs : PIR (GPIO27, interruption), HC-SR04 (TRIG 5 / ECHO 18), LDR (GPIO34, analogique)
   Sorties  : servo porte (GPIO13), LED verte (GPIO26), LED rouge (GPIO25)
   Biblios  : PubSubClient, ArduinoJson (v7), ESP32Servo
+  Jalon 3  : classifieur TinyML des conditions de capture (model_edge.h, genere par le notebook Kaggle)
   Note     : PubSubClient publie en QoS 0 seulement. L'acquittement est applicatif :
              la decision du Fog (fog/decision, QoS 1 cote Fog) + temporisation de 3 s (mode sur).
 */
@@ -13,6 +14,7 @@
 #include <ArduinoJson.h>
 #include <ESP32Servo.h>
 #include <time.h>
+#include "model_edge.h"   // modele quantifie (foret d'arbres), 2e fichier du projet Wokwi
 
 // ---------- Configuration ----------
 #define PFX "m2i2a/equipe05/"                 // prefixe unique de l'equipe
@@ -117,7 +119,19 @@ void taskAcq(void*) {
 }
 
 // ---------- Tache 2 : traitement (priorite 2, sur evenement) ----------
-bool conditionsOK(const Mesure& m) { return m.d >= DIST_MIN_OK && m.d <= DIST_MAX_OK && m.lux >= LUX_MIN_OK; }
+#define UTILISER_MODELE 1      // 1 = classifieur TinyML (model_edge.h) ; 0 = regles a seuils du jalon 2
+uint8_t scoreModele(const Mesure& m) {                      // meme quantification que le notebook : d en 1/10 cm, lux en 1/1000
+  int dd = (int)lroundf(m.d * 10.0f);   if (dd < 0) dd = 0; if (dd > 32000) dd = 32000;
+  int ll = (int)lroundf(m.lux * 1000.0f); if (ll < 0) ll = 0; if (ll > 1000) ll = 1000;
+  return model_edge_score((int16_t)dd, (int16_t)ll);
+}
+bool conditionsOK(const Mesure& m) {
+#if UTILISER_MODELE
+  return scoreModele(m) >= MODEL_SEUIL;
+#else
+  return m.d >= DIST_MIN_OK && m.d <= DIST_MAX_OK && m.lux >= LUX_MIN_OK;
+#endif
+}
 
 void taskTraitement(void*) {
   bool recherche = false; uint32_t t0 = 0;
@@ -189,7 +203,7 @@ void taskCom(void*) {
       if (xQueueReceive(qEvenements, &e, pdMS_TO_TICKS(20)) == pdTRUE) {
         JsonDocument doc; doc["id"] = NODE_ID; doc["ts"] = e.m.ts;
         if (e.type == 0) {
-          doc["evt"] = "presence"; doc["pir"] = 1; doc["d"] = round(e.m.d * 10) / 10.0; doc["lux"] = round(e.m.lux * 100) / 100.0; doc["ok"] = 1;
+          doc["evt"] = "presence"; doc["pir"] = 1; doc["d"] = round(e.m.d * 10) / 10.0; doc["lux"] = round(e.m.lux * 100) / 100.0; doc["ok"] = 1; doc["p"] = scoreModele(e.m);
           publier(T_EVENEMENT, doc);
           xSemaphoreTake(mutexEtat, portMAX_DELAY); etat.attente = true; etat.tEnvoi = millis(); xSemaphoreGive(mutexEtat);
         } else {
