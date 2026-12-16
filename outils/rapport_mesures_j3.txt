@@ -1,0 +1,15 @@
+Smart Access - mesures du jalon 3 - 2026-12-12 10:26:05
+== MESURE 1 : rejeu de 300 evenements simules ==
+Latence evenement -> decision (chaine locale, Mosquitto + Fog) : 300/300 decisions recues | moyenne 61.6 ms | mediane 57.7 ms | p95 89.9 ms | max 127.2 ms
+Cloud : evenements 1412 -> 1712 (+300), faux accepts +0, faux rejets +0
+  OK : +300 exactement, aucun doublon.
+Base du Fog, 300 derniers evenements : 150 inconnus, 150 autorises, faux accepts 0, faux rejets 0, temps de decision moyen 29.8 ms (max 101.6 ms)
+
+== MESURE 2 : test du tampon (coupure du Cloud) ==
+Evenements avant : 1712
+3 evenements rejoues pendant la coupure du Cloud ; 3/3 decisions recues | moyenne 62.5 ms | mediane 64.4 ms | p95 78.8 ms | max 78.8 ms
+Journal du Fog : 1 message(s) 'cloud indisponible, evenements conserves dans le tampon'
+Evenements apres : 1715 (+3) ; delai de rattrapage apres le redemarrage : 5 s
+  OK : aucun evenement perdu.
+
+Rapport sans secret ecrit dans rapport_mesures_j3.txt
