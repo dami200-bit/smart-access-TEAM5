@@ -1,0 +1,38 @@
+{
+  "version": "v2",
+  "date": "2026-12-08 22:21:07",
+  "demo": false,
+  "fichiers": [
+    {
+      "nom": "visage_v2_cls.npz",
+      "octets": 12374,
+      "sha256": "0ab263ff86d7baac0ec7ba2e6c3c67362b0f68c2d286e92c6150ab7c7f7514ac"
+    },
+    {
+      "nom": "fog_test_set.npz",
+      "octets": 10119467,
+      "sha256": "aa0b4ef9c322a80e2d47a59df60f8f95934b1b89282652c9adf3501faf31822e"
+    },
+    {
+      "nom": "visage_v2_embed.onnx",
+      "octets": 13616099,
+      "sha256": "9cc6e4a75f0e2bf0b1aed94578f144d15175f357bdc05e815e5c4a02b319eb4f"
+    }
+  ],
+  "visage": {
+    "type": "arcface_onnx",
+    "reseau": "InsightFace w600k_mbf (MobileFaceNet / ArcFace)",
+    "recadrage_px": 130,
+    "taille_entree": 112,
+    "quantification": "fp32",
+    "seuil_decision": 0.1915,
+    "metriques_test": {
+      "FAR": 0.0173,
+      "FRR": 0.0,
+      "reconnaissance_correcte": 1.0,
+      "accuracy_equilibree": 0.9913,
+      "AUC": 1.0,
+      "seuil": 0.1915
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "graine": 42,
+  "demo": false,
+  "dataset": {
+    "source": "LFW (scikit-learn, couleur 250x250)",
+    "images": 3023,
+    "personnes": 62
+  },
+  "split": {
+    "autorises": [
+      "George W Bush",
+      "Colin Powell",
+      "Tony Blair",
+      "Donald Rumsfeld",
+      "Gerhard Schroeder"
+    ],
+    "train_autorises": 684,
+    "val_autorises": 228,
+    "test_autorises": 228,
+    "train_inconnus": 677,
+    "val_inconnus": 571,
+    "test_inconnus": 635,
+    "regle": "personnes inconnues disjointes"
+  },
+  "recadrage": {
+    "essais_auc_paires_validation": {
+      "110": 0.9799,
+      "130": 0.9891,
+      "150": 0.9884,
+      "170": 0.9863,
+      "190": 0.974,
+      "210": 0.9527
+    },
+    "choisi_px": 130
+  },
+  "reference_prototypes_fp32": {
+    "FAR": 0.0441,
+    "FRR": 0.0044,
+    "reconnaissance_correcte": 0.9956,
+    "accuracy_equilibree": 0.9758,
+    "AUC": 0.9992,
+    "seuil": 0.2261
+  },
+  "avance_logreg_fp32": {
+    "FAR": 0.0173,
+    "FRR": 0.0,
+    "reconnaissance_correcte": 1.0,
+    "accuracy_equilibree": 0.9913,
+    "AUC": 1.0,
+    "seuil": 0.1915
+  },
+  "grille_C_validation": [
+    {
+      "C": 0.1,
+      "val_reconnaissance": 0.9781,
+      "val_AUC": 0.9983
+    },
+    {
+      "C": 1,
+      "val_reconnaissance": 0.9868,
+      "val_AUC": 0.9995
+    },
+    {
+      "C": 10,
+      "val_reconnaissance": 0.9956,
+      "val_AUC": 0.9998
+    },
+    {
+      "C": 100,
+      "val_reconnaissance": 0.9956,
+      "val_AUC": 0.9998
+    },
+    {
+      "C": 1000,
+      "val_reconnaissance": 0.9956,
+      "val_AUC": 0.9996
+    }
+  ],
+  "compromis_far_frr_fp32": {
+    "FAR_validation_1pct": {
+      "FAR": 0.0047,
+      "FRR": 0.0,
+      "reconnaissance_correcte": 1.0,
+      "seuil": 0.2747
+    },
+    "FAR_validation_2pct": {
+      "FAR": 0.0173,
+      "FRR": 0.0,
+      "reconnaissance_correcte": 1.0,
+      "seuil": 0.1915
+    },
+    "FAR_validation_5pct": {
+      "FAR": 0.0488,
+      "FRR": 0.0,
+      "reconnaissance_correcte": 1.0,
+      "seuil": 0.1059
+    }
+  },
+  "comparaison_v1_pixels_ACP_MLP": {
+    "FAR": 0.0488,
+    "FRR": 0.4781,
+    "reconnaissance_correcte": 0.5175,
+    "AUC": 0.9042,
+    "note": "resultats de la v1 (execution Kaggle du 08/12/2026)"
+  },
+  "avance_logreg_int8": {
+    "FAR": 0.0583,
+    "FRR": 0.0,
+    "reconnaissance_correcte": 1.0,
+    "accuracy_equilibree": 0.9709,
+    "AUC": 0.9999,
+    "seuil": 0.1771
+  },
+  "reference_prototypes_int8": {
+    "FAR": 0.0268,
+    "FRR": 0.0044,
+    "reconnaissance_correcte": 0.9956,
+    "accuracy_equilibree": 0.9844,
+    "AUC": 0.9997,
+    "seuil": 0.2724
+  },
+  "tailles_octets": {
+    "fp32": 13616099,
+    "int8": 3558746
+  },
+  "deploye": "fp32",
+  "verif_numpy_vs_sklearn_ecart_max": 1.6546234626879652e-07,
+  "metriques_test_deploye": {
+    "FAR": 0.0173,
+    "FRR": 0.0,
+    "reconnaissance_correcte": 1.0,
+    "accuracy_equilibree": 0.9913,
+    "AUC": 1.0,
+    "seuil": 0.1915
+  }
+}

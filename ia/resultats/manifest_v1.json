@@ -1,0 +1,48 @@
+{
+  "version": "v1",
+  "date": "2026-12-08 09:27:49",
+  "demo": false,
+  "fichiers": [
+    {
+      "nom": "visage_v1_int8.npz",
+      "octets": 147194,
+      "sha256": "b5718c137746c1dffcabbbeb9c233d81d459d14334e272383779bdb0ab57f2ed"
+    },
+    {
+      "nom": "inference_visage.py",
+      "octets": 1165,
+      "sha256": "1b73bebf311ace6ff6781312cfb00177f64e064d783f7804a997c4a1a9f42a82"
+    },
+    {
+      "nom": "fog_test_set.npz",
+      "octets": 512526,
+      "sha256": "e8fc06e051ed1433bc2e88012e960541dcd767ca0baf57e7c3a77fe5274723ed"
+    },
+    {
+      "nom": "model_edge.h",
+      "octets": 8740,
+      "sha256": "cda851ad7a887a3faf9b806273310083f35166850e5c5cfe2da4f1d9007de510"
+    }
+  ],
+  "visage": {
+    "seuil_decision": 0.981,
+    "metriques_test": {
+      "FAR": 0.0488,
+      "FRR": 0.4781,
+      "reconnaissance_correcte": 0.5175,
+      "accuracy_equilibree": 0.7344,
+      "AUC": 0.9042,
+      "seuil": 0.981
+    }
+  },
+  "edge": {
+    "arbres": 4,
+    "profondeur": 8,
+    "metriques_test": {
+      "accuracy": 0.975,
+      "precision": 0.9718,
+      "rappel": 0.9523,
+      "f1": 0.9619
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Dossier des modeles servis par l'API du Cloud.
+Y deposer les fichiers generes par le notebook ia/02_Visage_v2_embeddings_Kaggle.ipynb (dossier modeles_v2 du zip Kaggle) :
+  visage_v2_embed.onnx, visage_v2_cls.npz, fog_test_set.npz
+et le manifest.json (deja fourni, verifie par sha256 : le Fog refuse un fichier different).
+Ne pas melanger avec les fichiers de la v1.

@@ -1,0 +1,298 @@
+{
+  "graine": 42,
+  "demo": false,
+  "edge_dataset": {
+    "echantillons": 6000,
+    "part_positifs": 0.332,
+    "source": "simulation H1-H3"
+  },
+  "edge_reference_regles": {
+    "accuracy": 0.8883,
+    "precision": 0.8204,
+    "rappel": 0.8492,
+    "f1": 0.8346
+  },
+  "edge_avance_rf100": {
+    "accuracy": 0.9783,
+    "precision": 0.9721,
+    "rappel": 0.9623,
+    "f1": 0.9672
+  },
+  "edge_grille_validation": [
+    {
+      "arbres": 4,
+      "profondeur": 4,
+      "taille_octets": 808,
+      "f1_validation": 0.9609
+    },
+    {
+      "arbres": 4,
+      "profondeur": 5,
+      "taille_octets": 1208,
+      "f1_validation": 0.9625
+    },
+    {
+      "arbres": 4,
+      "profondeur": 6,
+      "taille_octets": 1880,
+      "f1_validation": 0.9722
+    },
+    {
+      "arbres": 4,
+      "profondeur": 8,
+      "taille_octets": 3304,
+      "f1_validation": 0.9796
+    },
+    {
+      "arbres": 8,
+      "profondeur": 4,
+      "taille_octets": 1696,
+      "f1_validation": 0.9609
+    },
+    {
+      "arbres": 8,
+      "profondeur": 5,
+      "taille_octets": 2592,
+      "f1_validation": 0.9712
+    },
+    {
+      "arbres": 8,
+      "profondeur": 6,
+      "taille_octets": 4080,
+      "f1_validation": 0.9698
+    },
+    {
+      "arbres": 8,
+      "profondeur": 8,
+      "taille_octets": 6688,
+      "f1_validation": 0.9836
+    },
+    {
+      "arbres": 16,
+      "profondeur": 4,
+      "taille_octets": 3280,
+      "f1_validation": 0.9598
+    },
+    {
+      "arbres": 16,
+      "profondeur": 5,
+      "taille_octets": 5200,
+      "f1_validation": 0.9748
+    },
+    {
+      "arbres": 16,
+      "profondeur": 6,
+      "taille_octets": 7888,
+      "f1_validation": 0.9735
+    },
+    {
+      "arbres": 16,
+      "profondeur": 8,
+      "taille_octets": 13456,
+      "f1_validation": 0.9836
+    }
+  ],
+  "edge_choix": {
+    "arbres": 4,
+    "profondeur": 8,
+    "taille_octets": 3304
+  },
+  "edge_compresse_float": {
+    "accuracy": 0.9767,
+    "precision": 0.9719,
+    "rappel": 0.9573,
+    "f1": 0.9646
+  },
+  "edge_compresse_quantifie": {
+    "accuracy": 0.975,
+    "precision": 0.9718,
+    "rappel": 0.9523,
+    "f1": 0.9619
+  },
+  "edge_tailles_octets": {
+    "rf100_pickle": 1075725,
+    "edge_quantifie": 3304
+  },
+  "edge_equivalence_C_python": {
+    "verifie": true,
+    "echantillons": 1200,
+    "identiques": true
+  },
+  "visage_dataset": {
+    "source": "LFW via scikit-learn",
+    "images": 3023,
+    "personnes": 62,
+    "taille_image": [
+      50,
+      37
+    ]
+  },
+  "visage_split": {
+    "autorises": [
+      "George W Bush",
+      "Colin Powell",
+      "Tony Blair",
+      "Donald Rumsfeld",
+      "Gerhard Schroeder"
+    ],
+    "train_autorises": 684,
+    "val_autorises": 228,
+    "test_autorises": 228,
+    "train_inconnus": 677,
+    "val_inconnus": 571,
+    "test_inconnus": 635,
+    "regle": "personnes inconnues disjointes entre entrainement, validation et test"
+  },
+  "visage_reference": {
+    "FAR": 0.0094,
+    "FRR": 0.9474,
+    "reconnaissance_correcte": 0.0263,
+    "accuracy_equilibree": 0.5084,
+    "AUC": 0.6671,
+    "seuil": -3.3881
+  },
+  "visage_grille_validation": [
+    {
+      "composantes": 80,
+      "neurones": 128,
+      "alpha": 0.001,
+      "val_reconnaissance": 0.3991,
+      "val_AUC": 0.8972
+    },
+    {
+      "composantes": 80,
+      "neurones": 128,
+      "alpha": 0.01,
+      "val_reconnaissance": 0.3947,
+      "val_AUC": 0.8966
+    },
+    {
+      "composantes": 80,
+      "neurones": 128,
+      "alpha": 0.1,
+      "val_reconnaissance": 0.4167,
+      "val_AUC": 0.8955
+    },
+    {
+      "composantes": 80,
+      "neurones": 256,
+      "alpha": 0.001,
+      "val_reconnaissance": 0.4956,
+      "val_AUC": 0.8988
+    },
+    {
+      "composantes": 80,
+      "neurones": 256,
+      "alpha": 0.01,
+      "val_reconnaissance": 0.4561,
+      "val_AUC": 0.8989
+    },
+    {
+      "composantes": 80,
+      "neurones": 256,
+      "alpha": 0.1,
+      "val_reconnaissance": 0.4386,
+      "val_AUC": 0.8979
+    },
+    {
+      "composantes": 150,
+      "neurones": 128,
+      "alpha": 0.001,
+      "val_reconnaissance": 0.4211,
+      "val_AUC": 0.876
+    },
+    {
+      "composantes": 150,
+      "neurones": 128,
+      "alpha": 0.01,
+      "val_reconnaissance": 0.4298,
+      "val_AUC": 0.8799
+    },
+    {
+      "composantes": 150,
+      "neurones": 128,
+      "alpha": 0.1,
+      "val_reconnaissance": 0.4035,
+      "val_AUC": 0.89
+    },
+    {
+      "composantes": 150,
+      "neurones": 256,
+      "alpha": 0.001,
+      "val_reconnaissance": 0.4211,
+      "val_AUC": 0.8803
+    },
+    {
+      "composantes": 150,
+      "neurones": 256,
+      "alpha": 0.01,
+      "val_reconnaissance": 0.3904,
+      "val_AUC": 0.8859
+    },
+    {
+      "composantes": 150,
+      "neurones": 256,
+      "alpha": 0.1,
+      "val_reconnaissance": 0.3904,
+      "val_AUC": 0.8929
+    }
+  ],
+  "visage_choix": {
+    "composantes": 80,
+    "neurones": 256,
+    "alpha": 0.001,
+    "seuil_validation": 0.981
+  },
+  "visage_avance": {
+    "FAR": 0.0488,
+    "FRR": 0.4781,
+    "reconnaissance_correcte": 0.5175,
+    "accuracy_equilibree": 0.7344,
+    "AUC": 0.9042,
+    "seuil": 0.981
+  },
+  "visage_compromis_far_frr": {
+    "FAR_validation_1pct": {
+      "FAR": 0.0236,
+      "FRR": 0.6711,
+      "reconnaissance_correcte": 0.3289,
+      "seuil": 0.9988
+    },
+    "FAR_validation_2pct": {
+      "FAR": 0.0488,
+      "FRR": 0.4781,
+      "reconnaissance_correcte": 0.5175,
+      "seuil": 0.981
+    },
+    "FAR_validation_5pct": {
+      "FAR": 0.0787,
+      "FRR": 0.3728,
+      "reconnaissance_correcte": 0.6184,
+      "seuil": 0.9393
+    }
+  },
+  "visage_tailles_octets": {
+    "float32": 639571,
+    "float16": 301709,
+    "int8": 147194
+  },
+  "visage_compression_float32": {
+    "FAR": 0.0488,
+    "FRR": 0.4781,
+    "reconnaissance_correcte": 0.5175,
+    "taille_octets": 639571
+  },
+  "visage_compression_float16": {
+    "FAR": 0.0488,
+    "FRR": 0.4737,
+    "reconnaissance_correcte": 0.5219,
+    "taille_octets": 301709
+  },
+  "visage_compression_int8": {
+    "FAR": 0.0488,
+    "FRR": 0.4781,
+    "reconnaissance_correcte": 0.5175,
+    "taille_octets": 147194
+  },
+  "visage_verif_numpy_vs_sklearn_ecart_max": 3.0994415283203125e-06
+}
